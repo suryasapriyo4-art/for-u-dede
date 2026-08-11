@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabrina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="orb o1"></span>
+  <span class="orb o2"></span>
+  <span class="orb o3"></span>
+</div>
+
+<div class="app">
+  <div class="progress" id="progress">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </div>
+
+  <div class="stage active" id="stage-0">
+    <div class="label">untuk Sabrina</div>
+    <h2 class="display">Sebelum lanjut,<br>tiga permainan kecil dulu.</h2>
+    <button class="btn" onclick="goTo(1)">Mulai</button>
+  </div>
+
+  <div class="stage" id="stage-1">
+    <div class="label">01</div>
+    <h2 class="display">Kumpulkan enam</h2>
+    <div class="zone" id="zone"></div>
+    <div class="hud"><span id="scoreText">0 / 6</span><span id="timeText">12s</span></div>
+    <button class="btn" id="catchNext" style="display:none" onclick="goTo(2)">Lanjut</button>
+  </div>
+
+  <div class="stage" id="stage-2">
+    <div class="label">02</div>
+    <h2 class="display">Cari tiga pasangan</h2>
+    <div class="grid" id="grid"></div>
+    <button class="btn" id="memNext" style="display:none" onclick="goTo(3)">Lanjut</button>
+  </div>
+
+  <div class="stage" id="stage-3">
+    <div class="label">03</div>
+    <h2 class="display">Ketuk saat berubah</h2>
+    <div class="reaction-zone" id="reactZone" onclick="reactionClick()">Tunggu</div>
+    <p class="sub" id="reactResult">&nbsp;</p>
+    <button class="btn" id="reactNext" style="display:none" onclick="goTo(4)">Lanjut</button>
+  </div>
+
+  <div class="stage" id="stage-4">
+    <div class="final-wrap" id="finalCard">
+      <div class="label">terakhir</div>
+      <h2 class="display accent">dee, do you<br>want to be my girlfreind?</h2>
+      <div class="final-buttons" id="finalButtons">
+        <button class="btn outline" id="noBtn" onmouseenter="dodge()" ontouchstart="dodge(); return false;" onclick="dodge()">Tidak</button>
+        <button class="btn" id="yesBtn" onclick="sayYes()">Ya</button>
+      </div>
+    </div>
+    <div class="celebrate" id="celebrate">
+      <h2 class="display">makasi de udah mau nerima kaka jadi pacar kamu.</h2>
+      <p class="sub">sekarang kita fiks jadian ya sayaaangg.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
